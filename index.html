@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Encuesta · Núcleo Extremo en Concierto</title><meta name="robots" content="noindex"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#141213;--card:#231f20;--line:#3a3435;--gold:#fbb040;--pale:#ffe2b0;--txt:#f7f4f2;--mut:#b8b0ad;--kid:#ffd08a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Montserrat,system-ui,sans-serif;background:radial-gradient(circle at 50% 0,#3a2a1a 0,var(--bg) 60%);color:var(--txt);min-height:100vh}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+  .x{background:#000;border:1px dashed #555;border-radius:12px;padding:10px 12px;font-size:12px;color:#aaa;margin-bottom:16px}
+  .demo label{margin-right:12px;cursor:pointer}
+  header{text-align:center;padding:18px 0 8px}
+  .logo{width:170px;height:auto;display:block;margin:0 auto 14px}
+  .mean{min-height:16px;text-align:center;font-size:11px;color:var(--gold);margin-top:6px;font-weight:700}
+  .kid .mean{color:var(--kid)}
+  .kicker{letter-spacing:.25em;font-size:12px;color:var(--gold);font-weight:700}
+  h1{font-family:Anton,sans-serif;font-size:42px;line-height:1.05;margin:8px 0;letter-spacing:.01em;text-shadow:0 0 18px rgba(251,176,64,.35)}
+  .hello{font-size:16px;color:var(--pale);margin-top:6px}
+  .chip{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px}
+  .intro{color:var(--mut);font-size:14px;line-height:1.5;margin:14px 6px 0;text-align:center}
+  .progress{height:6px;background:var(--line);border-radius:6px;margin:22px 0 6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff9d3a);transition:width .3s}
+  .ptxt{font-size:12px;color:var(--mut);text-align:right}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:18px}
+  section h2{font-size:13px;letter-spacing:.18em;color:var(--gold);margin-bottom:4px}
+  section .sub{font-size:13px;color:var(--mut);margin-bottom:8px}
+  .q{padding:14px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0}
+  .q p{font-weight:600;font-size:15px;line-height:1.4;margin-bottom:10px}
+  .q small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:2px}
+  .scale{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+  .scale.z{grid-template-columns:repeat(11,1fr)}
+  .scale button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#2e2829;color:var(--txt);font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
+  .scale button.on{background:var(--gold);color:#1a1205;border-color:var(--gold);transform:scale(1.08)}
+  .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts button{flex:1;min-width:30%;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#2e2829;color:var(--txt);font-weight:600;font-size:14px;cursor:pointer}
+  .opts.multi button{flex:1 1 45%;font-size:13px}
+  .opts button.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+  textarea,input[type=text]{width:100%;background:#141213;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font:inherit;font-size:15px}
+  textarea{min-height:84px;resize:vertical}
+  .kid{background:linear-gradient(160deg,#3a2614,#231f20 70%);border-color:#6b4a1f}
+  .kid h2{color:var(--kid)}
+  .kid .scale button.on,.kid .opts.multi button{flex:1 1 45%;font-size:13px}
+  .opts button.on{background:var(--kid);border-color:var(--kid);color:#231f20}
+  .kidnote{background:rgba(251,176,64,.12);border-radius:12px;padding:10px 12px;font-size:13px;color:#ffe2b0;margin-bottom:6px}
+  .send{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:16px;background:linear-gradient(90deg,var(--gold),#ff9d3a);color:#1a1205;font-weight:800;font-size:16px;letter-spacing:.05em;cursor:pointer}
+  .priv{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+  .thanks{display:none;text-align:center;padding:60px 10px}
+  .thanks h1{font-size:46px}
+  .thanks p{color:var(--pale);margin-top:12px;line-height:1.6}
+  .hidden{display:none}
+
+  .kidname{color:var(--kid)}
+  .err{background:#3a1a14;border:1px solid #a54;border-radius:12px;padding:16px;text-align:center;margin-top:30px}
+</style></head><body>
+<div class="wrap" id="form"></div>
+<div class="wrap thanks" id="thanks">
+  <div class="kicker">NÚCLEO EXTREMO</div><h1>¡Gracias!</h1>
+  <p>Recibimos su respuesta. Leemos cada comentario con atención para seguir mejorando.</p>
+  <p style="color:var(--mut)">Equipo Núcleo Extremo</p>
+</div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzt747o-tyCeXoVRza7ZlqhT4vFV1lrtUAVyNzK7LUDnUQty0okI52oSEtp7OxRjTqz/exec';
+const LOGO='https://lh3.googleusercontent.com/d/1efG0JZJxveERenP_D12X-xDP_4VTKIDn';
+function api(fn,args){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.r})}
+let D={tok:'',kids:null,logo:LOGO};
+const L={
+  def:['','Muy mal','Mal','Deficiente','Por debajo de lo esperado','Regular','Aceptable','Bien','Muy bien','Excelente','Perfecto, no cambiaría nada'],
+  clara:['','Nada clara','Muy confusa','Confusa','Poco clara','Regular, me quedaron dudas','Algo clara','Clara','Bastante clara','Muy clara','Clarísima, no tuve dudas'],
+  tiempo:['','Muy tarde','Tarde','Bastante tarde','Algo tarde','Justo a tiempo, sin margen','A tiempo, con poco margen','A tiempo','Con buen tiempo','Con mucho tiempo','Con tiempo de sobra'],
+  ayuda:['','No me ayudó','Casi nada','Muy poco','Poco','Regular, me quedaron dudas','Algo, con algunas dudas','Me ayudó','Me ayudó bastante','Me ayudó mucho','Me orientó en todo'],
+  kid:['','No lo disfruté','Casi nada','Muy poco','Poco','Más o menos','Un poco','Me gustó','Me gustó mucho','¡Me encantó!','¡Lo mejor del mundo!'],
+  kidg:['','No me gustó','Casi nada','Muy poco','Poco','Más o menos','Un poco','Me gustó','Me gustó mucho','¡Me encantó!','¡Me fascinó!'],
+  nps:['Nada probable','Muy poco probable','Poco probable','Poco probable','Dudoso','Tal vez','Tal vez sí','Probable','Muy probable','Casi seguro','¡Seguro que sí!']
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function sc(q,p,sub,l,a,b){return `<div class="q"><p>${p}${sub?`<small>${sub}</small>`:''}</p><div class="scale" data-q="${q}" data-l="${l||'def'}"></div><div class="ends"><span>${a||'Muy mal'}</span><span>${b||'Perfecto'}</span></div><div class="mean"></div></div>`}
+function op(q,p,opts,sub,multi){return `<div class="q"><p>${p}${sub?`<small>${sub}</small>`:''}</p><div class="opts${multi?' multi':''}" data-q="${q}">${opts.map(o=>`<button type="button">${o}</button>`).join('')}</div></div>`}
+function tx(q,p,ph,opt){return `<div class="q"><p>${p}${opt?'<small>Opcional</small>':''}</p><textarea data-t="${q}" placeholder="${ph||'Escriba aquí…'}"></textarea></div>`}
+const SN=['Sí','Más o menos','No'], LEE=['Sí, todos','Algunos','No los vi','No me llegaron'];
+function build(){
+  const F=document.getElementById('form');
+  if(!D.kids){F.innerHTML=`<header><img class="logo" src="${D.logo}"></header><div class="err">Este enlace no es válido. Escríbanos por WhatsApp al 849-656-6000.</div>`;return}
+  const ks=D.kids, nombres=ks.map(k=>k.n), quien=nombres.length>1?nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1):nombres[0];
+  const grupos=[...new Set(ks.map(k=>k.g))];
+  const uno=ks.length===1, hijo=uno?(ks[0].varon?'su hijo':'su hija'):'sus hijos';
+  let h=`<header><img class="logo" src="${D.logo}"><div class="kicker">NÚCLEO EXTREMO EN CONCIERTO</div><h1>¿Qué nota le da al show?</h1>
+  <div class="hello">Hola, familia de <b>${esc(quien)}</b></div>${grupos.map(g=>`<div class="chip">${esc(g)}</div>`).join(' ')}
+  <p class="intro">Gracias por acompañarnos. Sus respuestas nos ayudan a mejorar para el próximo show. Toma más o menos 3 minutos.</p></header>
+  <div class="progress"><i id="bar"></i></div><div class="ptxt" id="ptxt"></div>
+  <section><h2>PARA LA FAMILIA</h2><div class="sub">Toque un número del 1 al 10.</div>
+  ${sc('info_clara','¿La información que le enviamos sobre el show fue clara?','','clara','Nada clara','Muy clara')}
+  ${sc('info_tiempo','¿Le llegó a tiempo para organizarse?','','tiempo','Muy tarde','Con tiempo de sobra')}
+  ${sc('info_orienta','¿Le ayudó a saber qué hacer, a qué hora y qué llevar?','','ayuda','No me ayudó','Me orientó en todo')}
+  ${op('lee_correo','¿Leyó los correos que le enviamos sobre el show?',LEE)}
+  ${op('lee_wa','¿Y los mensajes de WhatsApp?',LEE)}
+  ${sc('ensayos','Los horarios de los ensayos de la última semana')}
+  ${sc('entrega','Cómo vino presentado el jersey','La bolsita de regalo, la tarjeta y el detalle del empaque')}
+  ${sc('jersey','El jersey','La tela, el diseño y el jersey en general')}
+  ${op('merch','¿Le gustaría comprar algo con el diseño del show para la familia?',['Camiseta para papá o mamá','Jersey para un hermano/a','Otra cosa','No por ahora'],'Puede marcar más de una',1)}
+  ${sc('domingo','La organización del día del show','Hora de llegada, recibimiento y entrega de los niños al final')}
+  ${sc('lugar','El lugar: Megacentro')}
+  ${sc('show','El show completo','Duración, orden y animación')}
+  <div class="q"><p>Del 0 al 10, ¿qué tan probable es que recomiende Núcleo Extremo a un amigo o familiar?</p><div class="scale z" data-q="nps" data-l="nps" data-zero="1"></div><div class="ends"><span>Nada probable</span><span>Muy probable</span></div><div class="mean"></div></div>
+  </section>
+  <section><h2>EL SHOW</h2>
+  ${op('momento','¿Qué fue lo que más le emocionó?',['El desfile',uno?(ks[0].varon?'Ver bailar a mi hijo':'Ver bailar a mi hija'):'Ver bailar a mis hijos','Todas las coreografías','Las respuestas de los chicos en el micrófono','El artista invitado','Otra cosa'],'Puede marcar más de una',1)}
+  ${tx('momento_txt','Cuéntenos con sus palabras lo que más le emocionó','',1)}
+  ${op('coreo',`Además de la de ${hijo}, ¿qué coreografía le gustó más?`,['Nexxus','Invictus','Kids 1','Ballet','Kids 2','Roblox','VCapital','Da Republik Junior'],'Puede marcar más de una',1)}
+  ${tx('falto','¿Qué le hizo falta al show?','',1)}
+  </section>
+  <section><h2>FOTOS Y VIDEO</h2>
+  ${op('fotos_desc','¿Pudo ver y descargar las fotos del show?',['Sí','Tuve problemas','Todavía no'])}
+  ${sc('fotos','Las fotos del show','Calidad y momentos que se capturaron')}
+  ${op('fotos_hijo',`¿Encontró fotos de ${hijo}?`,['Sí, varias','Pocas','Ninguna'])}
+  ${op('cobertura','¿Qué le gustaría recibir de la cobertura del próximo show?',['Fotos individuales','Foto del grupo','Video del grupo','Video resumen del show'],'Puede marcar más de una',1)}
+  </section>`;
+  ks.forEach((k,i)=>{
+    const n=esc(k.n), a=k.varon?'o':'a';
+    h+=`<div class="kidblock" data-i="${i}">`;
+    if(!k.varon && k.maq){
+      h+=`<section><h2>MAQUILLAJE DE ${n.toUpperCase()}</h2><div class="sub">Porque ${n} tuvo cita con el servicio de maquillaje de la academia</div>
+      ${sc('maquillaje','¿Cómo quedó el maquillaje?')}
+      ${op('puntual','¿La atendieron a la hora de su cita?',['Sí','Con retraso','No'])}
+      ${sc('trato','El trato de la maquillista con la niña y con usted')}
+      ${op('duro','¿Le duró bien todo el show?',SN)}
+      ${op('valor','Para lo que pagó, ¿cómo le pareció el servicio?',['Valió la pena','Justo','Caro para lo que recibí'])}
+      ${op('repetir','¿Lo volvería a tomar en el próximo show?',['Sí','Tal vez','No'])}
+      <div class="q"><p><span class="kidname">Pregúntele a ${n}:</span> ¿te gustó cómo te maquillaron?</p><div class="scale" data-q="k_maq" data-l="kidg"></div><div class="ends"><span>Nada</span><span>¡Me fascinó!</span></div><div class="mean"></div></div>
+      <div class="q"><p><span class="kidname">Pregúntele a ${n}:</span> ¿te sentiste cómoda mientras te maquillaban?</p><div class="opts" data-q="k_comoda">${SN.map(o=>`<button type="button">${o}</button>`).join('')}</div></div>
+      ${tx('maq_com','Comentario','',1)}</section>`;
+    } else if(!k.varon){
+      h+=`<section><h2>MAQUILLAJE DE ${n.toUpperCase()}</h2><div class="sub">Vimos que no tomó el servicio de maquillaje de la academia para ${n}. Nos ayuda mucho saber por qué.</div>
+      ${op('nomaq_razon','¿Qué se lo impidió?',['El precio me pareció alto','No estaba en el presupuesto este mes','Prefiero maquillarla yo','Ya tengo mi maquillista','No conocía a la maquillista','No me enteré a tiempo','La hora de la cita no me funcionaba','Otra razón'],'Puede marcar más de una',1)}
+      ${op('nomaq_precio','¿Qué precio le parecería justo por el maquillaje?',['RD$500','RD$800','RD$1,000','RD$1,200 está bien'])}
+      ${op('nomaq_prox','¿Le interesaría el servicio para el próximo show?',['Sí','Tal vez','No'])}
+      ${tx('nomaq_com','Comentario','',1)}</section>`;
+    }
+    h+=`<section class="kid"><h2>AHORA, PREGÚNTELE A ${n.toUpperCase()}</h2><div class="kidnote">Estas respuestas son de ${n} (${esc(k.g)}). Pregúntele y marque lo que diga.</div>
+      <div class="q"><p>¿Cuánto disfrutaste bailar en el show?</p><div class="scale" data-q="k_disfrute" data-l="kid"></div><div class="ends"><span>Nada</span><span>¡Muchísimo!</span></div><div class="mean"></div></div>
+      ${op('k_prep',`¿Te sentiste preparad${a} con tu coreografía?`,SN)}
+      <div class="q"><p>¿Te gustó tu jersey?</p><div class="scale" data-q="k_jersey" data-l="kidg"></div><div class="ends"><span>Nada</span><span>¡Me fascinó!</span></div><div class="mean"></div></div>
+      ${tx('k_gusto','¿Qué fue lo que más te gustó?','Escriba lo que diga…',1)}
+      ${op('k_prox','¿Quieres bailar en el próximo show?',['¡Sí!','Tal vez','No'])}
+    </section></div>`;
+  });
+  h+=`<section><h2>PARA TERMINAR</h2>${tx('mejorar','¿Qué podemos mejorar?','Toda opinión nos ayuda…')}</section>
+  <button class="send" id="send" type="button">ENVIAR</button><p class="priv">Sus respuestas son confidenciales y solo las ve la dirección de la academia.</p>`;
+  F.innerHTML=h;
+  F.querySelectorAll('.scale').forEach(s=>{for(let n=s.dataset.zero?0:1;n<=10;n++){const b=document.createElement('button');b.type='button';b.textContent=n;s.appendChild(b)}});
+  F.querySelectorAll('.scale,.opts').forEach(g=>g.addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    if(g.classList.contains('multi'))e.target.classList.toggle('on');
+    else{g.querySelectorAll('button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on')}
+    if(g.classList.contains('scale')){const n=+e.target.textContent;g.parentElement.querySelector('.mean').textContent=n+' = '+L[g.dataset.l][n]}
+    count();
+  }));
+  document.getElementById('send').addEventListener('click',enviar);
+  count();
+}
+function count(){const qs=[...document.querySelectorAll('.scale,.opts')];const d=qs.filter(e=>e.querySelector('.on')).length;
+  document.getElementById('bar').style.width=(qs.length?d/qs.length*100:0)+'%';document.getElementById('ptxt').textContent=d+' de '+qs.length+' respondidas'}
+function leer(root,skipKids){const o={};
+  root.querySelectorAll('.scale,.opts').forEach(g=>{if(skipKids&&g.closest('.kidblock'))return;const v=[...g.querySelectorAll('.on')].map(b=>b.textContent);if(v.length)o[g.dataset.q]=v.join(' · ')});
+  root.querySelectorAll('textarea').forEach(t=>{if(skipKids&&t.closest('.kidblock'))return;if(t.value.trim())o[t.dataset.t]=t.value.trim()});return o}
+function enviar(){const b=document.getElementById('send');
+  const fam=leer(document.getElementById('form'),true);
+  const kids=[...document.querySelectorAll('.kidblock')].map(k=>leer(k,false));
+  const n=Object.keys(fam).length+kids.reduce((a,k)=>a+Object.keys(k).length,0);
+  if(n<3){alert('Responda al menos algunas preguntas antes de enviar.');return}
+  b.disabled=true;b.textContent='ENVIANDO…';
+  api('guardar',[D.tok,fam,kids]).then(()=>{document.getElementById('form').style.display='none';document.getElementById('thanks').style.display='block';window.scrollTo(0,0)})
+   .catch(e=>{b.disabled=false;b.textContent='ENVIAR';alert('No se pudo enviar. Intente de nuevo. ('+e.message+')')});
+}
+const tok=new URLSearchParams(location.search).get('t')||'';
+document.getElementById('form').innerHTML='<p style="text-align:center;color:#b8b0ad;margin-top:80px">Cargando…</p>';
+api('datos',[tok]).then(k=>{D.tok=tok;D.kids=k;build()}).catch(()=>{D.kids=null;build()});
+</script></body></html>
