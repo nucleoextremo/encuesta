@@ -84,7 +84,7 @@ function build(){
   const ks=D.kids, nombres=ks.map(k=>k.n), quien=nombres.length>1?nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1):nombres[0];
   const grupos=[...new Set(ks.map(k=>k.g))];
   const uno=ks.length===1, hijo=uno?(ks[0].varon?'su hijo':'su hija'):'sus hijos';
-  let h=`<header><img class="logo" src="${D.logo}"><div class="kicker">NÚCLEO EXTREMO EN CONCIERTO</div><h1>¿Qué nota le da al show?</h1>
+  let h=`<header><img class="logo" src="${D.logo}"><div class="kicker">NÚCLEO EXTREMO EN CONCIERTO</div><h1>¿Qué calificación le da a nuestro show?</h1>
   <div class="hello">Hola, familia de <b>${esc(quien)}</b></div>${grupos.map(g=>`<div class="chip">${esc(g)}</div>`).join(' ')}
   <p class="intro">Gracias por acompañarnos. Sus respuestas nos ayudan a mejorar para el próximo show. Toma más o menos 3 minutos.</p></header>
   <div class="progress"><i id="bar"></i></div><div class="ptxt" id="ptxt"></div>
